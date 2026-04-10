@@ -1,0 +1,139 @@
+name: GitHub Classroom Workflow
+on:
+  push:
+    branches: ["**"]
+permissions:
+  checks: write
+  actions: read
+  contents: read
+jobs:
+  run-autograding-tests:
+    runs-on: ubuntu-latest
+    if: github.actor != 'github-classroom[bot]'
+    steps:
+      - uses: actions/checkout@v4
+      - name: Test 01
+        id: test_01
+        uses: classroom-resources/autograding-command-grader@v1
+        with:
+          test-name: Test 01
+          setup-command: ""
+          command: bash grading/run_test.sh test_01
+          timeout: 10
+          max-score: 5
+      - name: Test 02
+        id: test_02
+        uses: classroom-resources/autograding-command-grader@v1
+        with:
+          test-name: Test 02
+          setup-command: ""
+          command: bash grading/run_test.sh test_02
+          timeout: 10
+          max-score: 5
+      - name: Test 03
+        id: test_03
+        uses: classroom-resources/autograding-command-grader@v1
+        with:
+          test-name: Test 03
+          setup-command: ""
+          command: bash grading/run_test.sh test_03
+          timeout: 10
+          max-score: 5
+      - name: Test 04
+        id: test_04
+        uses: classroom-resources/autograding-command-grader@v1
+        with:
+          test-name: Test 04
+          setup-command: ""
+          command: bash grading/run_test.sh test_04
+          timeout: 10
+          max-score: 5
+      - name: Test 05
+        id: test_05
+        uses: classroom-resources/autograding-command-grader@v1
+        with:
+          test-name: Test 05
+          setup-command: ""
+          command: bash grading/run_test.sh test_05
+          timeout: 10
+          max-score: 5
+      - name: Test 06
+        id: test_06
+        uses: classroom-resources/autograding-command-grader@v1
+        with:
+          test-name: Test 06
+          setup-command: ""
+          command: bash grading/run_test.sh test_06
+          timeout: 10
+          max-score: 5
+      - name: Test 07
+        id: test_07
+        uses: classroom-resources/autograding-command-grader@v1
+        with:
+          test-name: Test 07
+          setup-command: ""
+          command: bash grading/run_test.sh test_07
+          timeout: 10
+          max-score: 10
+      - name: Test 08
+        id: test_08
+        uses: classroom-resources/autograding-command-grader@v1
+        with:
+          test-name: Test 08
+          setup-command: ""
+          command: bash grading/run_test.sh test_08
+          timeout: 10
+          max-score: 10
+      - name: Test 09
+        id: test_09
+        uses: classroom-resources/autograding-command-grader@v1
+        with:
+          test-name: Test 09
+          setup-command: ""
+          command: bash grading/run_test.sh test_09
+          timeout: 10
+          max-score: 15
+      - name: Test 10
+        id: test_10
+        uses: classroom-resources/autograding-command-grader@v1
+        with:
+          test-name: Test 10
+          setup-command: ""
+          command: bash grading/run_test.sh test_10
+          timeout: 10
+          max-score: 15
+      - name: Test 11
+        id: test_11
+        uses: classroom-resources/autograding-command-grader@v1
+        with:
+          test-name: Test 11
+          setup-command: ""
+          command: bash grading/run_test.sh test_11
+          timeout: 10
+          max-score: 10
+      - name: Test 12
+        id: test_12
+        uses: classroom-resources/autograding-command-grader@v1
+        with:
+          test-name: Test 12
+          setup-command: ""
+          command: bash grading/run_test.sh test_12
+          timeout: 10
+          max-score: 10
+      - name: Autograding Reporter
+        uses: classroom-resources/autograding-grading-reporter@v1
+        env:
+          TEST_01_RESULTS: "${{steps.test_01.outputs.result}}"
+          TEST_02_RESULTS: "${{steps.test_02.outputs.result}}"
+          TEST_03_RESULTS: "${{steps.test_03.outputs.result}}"
+          TEST_04_RESULTS: "${{steps.test_04.outputs.result}}"
+          TEST_05_RESULTS: "${{steps.test_05.outputs.result}}"
+          TEST_06_RESULTS: "${{steps.test_06.outputs.result}}"
+          TEST_07_RESULTS: "${{steps.test_07.outputs.result}}"
+          TEST_08_RESULTS: "${{steps.test_08.outputs.result}}"
+          TEST_09_RESULTS: "${{steps.test_09.outputs.result}}"
+          TEST_10_RESULTS: "${{steps.test_10.outputs.result}}"
+          TEST_11_RESULTS: "${{steps.test_11.outputs.result}}"
+          TEST_12_RESULTS: "${{steps.test_12.outputs.result}}"
+        with:
+          runners: test_01,test_02,test_03,test_04,test_05,test_06,test_07,test_08,test_09,test_10,test_11,test_12
