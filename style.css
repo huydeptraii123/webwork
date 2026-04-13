@@ -1,1 +1,12 @@
 /* CSS bổ sung */
+body {
+	min-height: 100vh;
+}
+
+.card {
+	border-radius: 0.75rem;
+}
+
+.navbar-brand {
+	white-space: nowrap;
+}
